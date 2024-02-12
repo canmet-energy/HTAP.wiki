@@ -632,7 +632,94 @@ Upgrades_END
 
 ## Troubleshooting
 
-*TBA*
+This section describes setting up VS Code to develop and debug HTAP. The **Requirements & Installation** should first be followed, but the Ruby installer with DEVKIT was used to setup developing in VS Code. The instruction provided here were tested with [Ruby+Devkit 3.2.2-1 (x64)](https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.2-1/rubyinstaller-devkit-3.2.2-1-x64.exe). Additionally [VS Code](https://code.visualstudio.com/) needs to be installed.
+
+One those extensions are installed click on the gear icon for Ruby LSP in the Extension navigator and select *Extension Settings* from the dropdown menu. Under *Ruby LSP: Ruby Version Manager* select *none* from the dropdown menu.
+
+To open HTAP in VS Code either:
+ - Right-click inside the C:/HTAP folder and select *Open with Code* in the dropdown menu, or
+ - Open VS Code and select Open Folder in the Welcome window
+
+### Debugging Session Tutorial
+
+To debug HTAP a HOT2000 model and .run file will need to be defined that will call the parts of HTAP to be debugged. The general steps are:
+
+1. Create a debugging folder `C:/HTAP/projects/debugging`
+2. Define or copy a HOT2000 model into this folder. For this tutorial ERS-1001.H2K from [here](https://github.com/NRCan-IETS-CE-O-HBC/HTAP-archetypes/tree/master/NRCan-EGH-NewHousing) is used
+3. Define a new *choices* file `debug.choices`. In this tutorial we will debug `Opt-Windows` which will look like this:
+```
+Opt-Location : TORONTO 
+Opt-Ruleset : NA
+Opt-ResultHouseCode : General 
+Opt-FuelCost : rates2016 
+Opt-DBFiles : H2KCodeLibFile 
+Opt-ACH : NA 
+Opt-Windows : NC-2g-HG-u1.82 
+Opt-Skylights : NA 
+Opt-DoorWindows : NA 
+Opt-Doors : NA 
+Opt-AboveGradeWall : NA 
+Opt-Baseloads : NA 
+Opt-AdvancedBaseloads : NA 
+Opt-Temperatures : NA 
+Opt-WindowDistribution : NA 
+Opt-FoundationWallExtIns : NA 
+Opt-FoundationWallIntIns : NA 
+Opt-FoundationSlabBelowGrade : NA 
+Opt-FoundationSlabBelowGradeAboveFrost : NA 
+Opt-FoundationSlabOnGrade : NA 
+Opt-ExposedFloor : NA 
+Opt-Specifications : NA 
+Opt-Ceilings : NA 
+Opt-AtticCeilings : NA 
+Opt-CathCeilings : NA 
+Opt-FlatCeilings : NA 
+Opt-VentSystem : NA 
+Opt-DHWSystem : NA 
+Opt-Heating-Cooling : NA 
+Opt-DWHR : none 
+Opt-H2K-PV : NA 
+Opt-FloorHeaderIntIns : NA 
+Opt-HRVspec : NA
+```
+4. Open VS Code, then click File from the top menu and select Open Folder. Select the HTAP folder. You may receive a message at the bottom right of the VS Code window that says “Failed to activate none environment: Command failed:…”. This can be ignored and the error window can be closed.
+5. Under the *Explorer* window on the left, click on `substitute-h2k.rb` to view the source code.
+6. Add breakpoints in the source code by clicking to the left of the line number. A red circle will appear to indicate a breakpoint.
+7. Once you’ve set your breakpoints you are ready to start debugging. Click on the debug icon on the left vertical pane (or press Ctrl+Shift+D).
+8. Under the *RUN AND DEBUG* window click *create a launch.json file*.
+9. You will be asked to select a debugger. Select *Ruby (rdbg)*. A new file called `launch.json` will be created and saved in the folder C:/HTAP/.vscode. You don’t need to make any changes to the file and can close it.
+10. To start debugging, first make sure the `substitute-h2k.rb` source code is visible. Then click on the debug icon and then click on *Debug current file with rdbg*
+11. A Debug command line will appear at the top of the window. Here we put in the commands to run substitute-h2k.rb: `ruby C:/HTAP/substitute-h2k.rb -o C:/HTAP/HTAP-options.json -c C:/HTAP/projects/debugging/debug.choices -b C:/HTAP/projects/debugging/ERS-1001.H2K`
+12. Press **Enter** to start the debugging session. The code will execute until a breakpoint.
+13. Variables can be inspected by clicking on the source code and hovering over the values. Variables and also be added to the watch list by right-clicking on them and selecting *Add to Watch*.
+14. The debugger controls are at the top of the screen, and some basic hotkeys are *F5 - Continue*, *F10 - Step Over*, *F11 - Step Into*, and *Shift+F5 - Stop*.
+
+The *launch.json* file for this tutorial is:
+```
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "rdbg",
+            "name": "Debug current file with rdbg",
+            "request": "launch",
+            "script": "${file}",
+            "args": [],
+            "askParameters": true
+        },
+        {
+            "type": "rdbg",
+            "name": "Attach with rdbg",
+            "request": "attach"
+        }
+    ]
+}
+```
+
+
 
 ## Contents of the HTAP directory
 
