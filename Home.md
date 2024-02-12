@@ -634,7 +634,11 @@ Upgrades_END
 
 This section describes setting up VS Code to develop and debug HTAP. The **Requirements & Installation** should first be followed, but the Ruby installer with DEVKIT was used to setup developing in VS Code. The instruction provided here were tested with [Ruby+Devkit 3.2.2-1 (x64)](https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.2-1/rubyinstaller-devkit-3.2.2-1-x64.exe). Additionally [VS Code](https://code.visualstudio.com/) needs to be installed.
 
-One those extensions are installed click on the gear icon for Ruby LSP in the Extension navigator and select *Extension Settings* from the dropdown menu. Under *Ruby LSP: Ruby Version Manager* select *none* from the dropdown menu.
+Once VS Code is installed, open the application and click on the extensions icon in the left pane (or press Ctrl+Shift+X). In the Search Extensions in Marketplace box find and install the following extensions:
+* Ruby LSP
+* VSCode rdbg Ruby Debugger
+
+Once those extensions are installed click on the gear icon for Ruby LSP in the Extension navigator and select *Extension Settings* from the dropdown menu. Under *Ruby LSP: Ruby Version Manager* select *none* from the dropdown menu.
 
 To open HTAP in VS Code either:
  - Right-click inside the C:/HTAP folder and select *Open with Code* in the dropdown menu, or
